@@ -1,0 +1,150 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type YoutubeSession = 
+ record {
+   createdAt: Timestamp;
+   keyPoints: vec text;
+   sessionKey: text;
+   summary: opt text;
+   transcript: text;
+   videoUrl: text;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   student;
+   teacher;
+ };
+type UserProfile = 
+ record {
+   createdAt: Timestamp;
+   displayName: text;
+   id: UserId;
+   role: UserRole;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type Reply = 
+ record {
+   repliedAt: Timestamp;
+   replyText: text;
+ };
+type MaterialId = nat;
+type Material = 
+ record {
+   "blob": ExternalBlob;
+   fileType: FileType;
+   filename: text;
+   id: MaterialId;
+   subject: text;
+   topic: text;
+   uploadedAt: Timestamp;
+   uploadedBy: UserId;
+ };
+type FileType = 
+ variant {
+   doc;
+   other: text;
+   pdf;
+   txt;
+ };
+type ExternalBlob = blob;
+type DoubtPage = 
+ record {
+   doubts: vec Doubt;
+   total: nat;
+ };
+type DoubtId = nat;
+type Doubt = 
+ record {
+   id: DoubtId;
+   postedAt: Timestamp;
+   replies: vec Reply;
+   subject: text;
+   "text": text;
+   upvoteCount: nat;
+ };
+type AskResponse = 
+ record {
+   answer: text;
+   sourceChunks: vec text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  askSyllabus: (question: text, subject: text, queryEmbedding:
+   vec float64) -> (AskResponse);
+  askYoutube: (question: text, sessionKey: text) -> (AskResponse);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  clearYoutubeSession: (sessionKey: text) -> ();
+  deleteMaterial: (id: MaterialId) -> (bool);
+  fetchAndStoreTranscript: (sessionKey: text, videoUrl: text) ->
+   (YoutubeSession);
+  generateYoutubeSummary: (sessionKey: text) -> (YoutubeSession);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getDoubt: (doubtId: DoubtId) -> (opt Doubt) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getYoutubeSession: (sessionKey: text) -> (opt YoutubeSession) query;
+  isCallerAdmin: () -> (bool) query;
+  listDoubts: (page: nat, pageSize: nat) -> (DoubtPage) query;
+  listMaterials: (subjectFilter: opt text) -> (vec Material) query;
+  postDoubt: ("text": text, subject: text) -> (Doubt);
+  registerProfile: (role: UserRole, displayName: text) -> (UserProfile);
+  replyToDoubt: (doubtId: DoubtId, replyText: text) -> (bool);
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setOpenAIKey: (key: text) -> ();
+  storeChunks: (materialId: MaterialId, chunkTexts: vec text, embeddings:
+   vec vec float64) -> (nat);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateDisplayName: (newName: text) -> ();
+  uploadMaterial: (subject: text, topic: text, filename: text, "blob":
+   ExternalBlob, fileType: FileType) -> (Material);
+  upvoteDoubt: (doubtId: DoubtId) -> (bool);
+}

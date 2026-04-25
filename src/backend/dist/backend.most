@@ -1,0 +1,127 @@
+// Version: 1.0.0
+type ChunkId__126524173 = Nat;
+type Chunk__72917698 =
+  {
+    chunkIndex : Nat;
+    chunkText : Text;
+    embedding : [Float];
+    id : ChunkId__126524173;
+    materialId : MaterialId__538543334
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DoubtId__918529926 = Nat;
+type DoubtInternal__758243159 =
+  {
+    id : DoubtId__918529926;
+    postedAt : Timestamp__301639476;
+    replies : List__415060402<Reply__1429240>;
+    subject : Text;
+    text : Text;
+    upvotedBy : Set__532252804<Principal>
+  };
+type ExternalBlob__671167343 = Blob;
+type FileType__924317754 = {#doc; #other : Text; #pdf; #txt};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MaterialId__538543334 = Nat;
+type Material__110356509 =
+  {
+    blob : ExternalBlob__671167343;
+    fileType : FileType__924317754;
+    filename : Text;
+    id : MaterialId__538543334;
+    subject : Text;
+    topic : Text;
+    uploadedAt : Timestamp__301639476;
+    uploadedBy : UserId__158757552
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type Reply__1429240 = {repliedAt : Timestamp__301639476; replyText : Text};
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type UserProfile__775633023 =
+  {
+    createdAt : Timestamp__301639476;
+    displayName : Text;
+    id : UserId__158757552;
+    role : UserRole__549269184
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserRole__549269184 = {#student; #teacher};
+type YoutubeSession__713099410 =
+  {
+    createdAt : Timestamp__301639476;
+    keyPoints : [Text];
+    sessionKey : Text;
+    summary : ?Text;
+    transcript : Text;
+    videoUrl : Text
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable chunks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Chunk__72917698]];
+      var elementIndex : Nat__490723111
+    };
+  stable doubts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DoubtInternal__758243159]];
+      var elementIndex : Nat__490723111
+    };
+  stable materials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Material__110356509]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextChunkId : Nat;
+  stable var nextDoubtId : Nat;
+  stable var nextMaterialId : Nat;
+  stable var openAIKey : Text;
+  stable userProfiles :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__775633023>;
+      var size : Nat__490723111
+    };
+  stable youtubeSessions :
+    {
+      var root : Node__46230540<Text, YoutubeSession__713099410>;
+      var size : Nat__490723111
+    }
+};

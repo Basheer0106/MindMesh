@@ -1,0 +1,2 @@
+// Re-export from shadcn/ui to avoid naming conflicts
+export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent } from "./card";

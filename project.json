@@ -1,0 +1,27 @@
+{
+  "overview": "MindMesh is a syllabus-constrained AI learning platform where teachers upload course materials and students get AI-powered explanations strictly from those uploads. Includes YouTube transcript mode, anonymous doubt forum, and role-based access for teachers and students.",
+  "features": [
+    "Teacher material upload (PDF, DOC, TXT) with subject/topic tagging",
+    "RAG-based AI Q&A strictly from uploaded syllabus content",
+    "YouTube mode: extract transcript, generate summary & key points, Q&A from video only",
+    "Mode switching between Syllabus Mode and YouTube Mode",
+    "Anonymous doubt forum with upvoting and teacher replies",
+    "Role-based access (Teacher / Student) via Internet Identity",
+    "ChatGPT-like chat interface with session history",
+    "OpenAI embeddings and similarity search for context retrieval"
+  ],
+  "category": "productivity",
+  "tags": [
+    "education",
+    "ai",
+    "rag",
+    "learning",
+    "syllabus",
+    "chatbot",
+    "teacher",
+    "student",
+    "youtube",
+    "forum"
+  ],
+  "last_updated": "2026-04-25T05:28:00.878Z"
+}

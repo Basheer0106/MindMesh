@@ -1,0 +1,3 @@
+// Re-export from shadcn/ui to avoid naming conflicts
+export { Badge, badgeVariants } from "./badge";
+export type { } from "./badge";
